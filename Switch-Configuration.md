@@ -47,3 +47,41 @@ Switch(config-int)# switchport trunk native vlan <vlan_id>
 ```
 It's best to set this to some VLAN ID that will never be used on the network but not VLAN ID 1, since this is the default.  It's a bad idea to set it to a used VLAN ID because any untagged traffic will then be placed into that VLAN, causing a potential security issue.
 It's also important to note that the **Native VLAN should match on BOTH sides of a trunk link**.  Sometimes the trunk will work if they don't match, but at minimum it will throw errors about a Native VLAN mismatch.
+
+### Trunk Port Security
+A trunk port, by default, will pass any VLAN tag across the trunk link.  To create a secure trunk link and prevent unauthorized VLAN tags from being passed across it, the trunk link must restrict the allowed VLANs.  There are two ways to do this, by only allowing certain VLANs or by only blocking certain VLANs.
+#### Allowing VLANs
+When using the VLAN allow statement, ONLY the specified VLAN IDs will be allowed across a trunk link.  Stated another way, ALL other VLAN IDs will be dropped at the trunk, so use this command with EXTREME caution in live networks.  The initial command to set the allowed VLANs is:
+##### Initial allow VLANs on Trunk
+```
+Switch(config-int)# switchport trunk allowed vlan <vlan_id_list>
+```
+This list can be specified use a hyphen for a range of VLAN ID's, a comma for a separated list, or a combination of the two.
+
+##### Allow Additional VLANs on Trunk
+**To add more VLANs to this list, BE SURE to use the 'add' keyword to append them to the existing list for that trunk port.**  Without using the 'add' keyword, the existing list will be completely wiped out and replaced by the new list.
+```
+Switch(config-int)# switchport trunk allowed vlan **add** <vlan_ids_to_add>
+```
+##### Remove VLANs from Trunk
+To remove VLANs from an existing list, use the 'remove' keyword:
+```
+Switch(config-int)# switchport trunk allowed vlan remove <vlan_ids_to_remove>
+```
+
+##### Warning: USE ADD keyword!!!
+It cannot be stressed enough that once the initial vlan allow command has been set on a trunk port, using it again with a different set of ID's will COMPLETELY WIPE the original list off the port.  To illustrate, consider the command sequence below:
+```
+Switch(config-int)# switchport trunk allowed vlan 10-20,99,100-110,199
+
+Switch(config-int)# switchport trunk allowed vlan 50
+```
+The results of these commands is that ONLY VLAN 50 is allowed across the trunk link.  It is a subtle but extremely important distinction to use the 'add' keyword.  Many network administrators have brought down their network by forgetting to use the 'add' keyword.
+
+### Pruning VLANs
+While allowing VLANs works like a whitelist, pruning VLANs works like a blacklist, restricting the specified VLANs from crossing a trunk link.  To prune VLANs, use the following command:
+```
+Switch(config-int)# switchport trunk pruning vlan <vlan_id_list>
+```
+After entering the command above, any frames that attempt to cross the link with the listed VLAN ID's will be dropped.  
+**Note:** VLAN pruning is not supported in Packet Tracer.
