@@ -105,6 +105,14 @@ Switch(config)# interface vlan <vlan_number>
 Switch(config-int)# ip address <ip> <subnet_mask>
 Switch(config-int)# no shutdown
 ```
+#### Routed Ports on Switches
+Some multi-layer switches will also allow the physical switch ports to be converted to a routed port.  By default, switchports are in access mode, which is switching mode.  However, a multi-layer switch can turn regular switchports into routed ports, just like a router.  To change a switchport to a routed port, use the following commands:
+```
+Switch# conf t
+Switch(config)# interface <interface_name>
+Switch(config-int)# no switchport
+Switch(config-int)# ip address <ip> <subnet_mask>
+```
 
 ## Best Practices
 1. Make VLANs before configuring them on ports
