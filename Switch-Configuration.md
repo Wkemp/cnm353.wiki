@@ -11,6 +11,24 @@ conf t
 hostname <hostname>
 ```
 
+### Setup RIP dynamic routing
+```
+enable
+conf term
+router rip
+version 2
+network <ipaddress> (or <networkID>)
+no auto-summary
+```
+### Show RIP configuration
+```
+show ip route
+```
+or
+```
+show ip rip database
+```
+
 # VLANs
 ## Configuring VLANs on Switches
 In order for a VLAN ID to be used on a switch, it must be created in the local VLAN database on the switch at the global level.  This database keeps track of all the valid VLANs known by the switch.  It's a good idea, but optional, to name the VLAN when it's created since the numerical ID's don't tell much about the network.  
@@ -116,4 +134,8 @@ Switch(config-int)# ip address <ip> <subnet_mask>
 
 ## Best Practices
 1. Make VLANs before configuring them on ports
-2. 
+2. Use "do <command>" to run a command from config term context while in another context
+    ##### Example:
+    ```
+    do show ip int brief
+    ```
