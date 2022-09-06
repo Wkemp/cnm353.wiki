@@ -33,7 +33,6 @@ Switch(config-int)# switchport access vlan <vlan_id>
 ```
 ## Setup Trunk Ports
 When passing multiple VLANs between switches and routers, it’s necessary to configure the link as a trunk link on the switch.  
-#### Configure a trunk port/link:
 ```
 Switch# conf t
 Switch(config)# interface <interface_name>
