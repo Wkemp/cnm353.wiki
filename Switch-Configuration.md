@@ -85,6 +85,27 @@ Switch(config-int)# switchport trunk pruning vlan <vlan_id_list>
 ```
 After entering the command above, any frames that attempt to cross the link with the listed VLAN ID's will be dropped.  
 **Note:** VLAN pruning is not supported in Packet Tracer.
+
+### VLAN Routing
+Enable routing on a multi-layer switch:
+```
+Switch(config)# ip routing
+```
+Check Routing Table:
+```
+Switch# show ip route
+```
+#### Switched Virtual Interfaces (SVI)
+An SVI, also called a VLAN interface, is a virtual interface that exists within a VLAN.  If you think of the switch as a router instead, you can think of an SVI as adding a new virtual port to your router that is plugged into the corresponding VLAN network.  Whatever IP address you assign to the SVI becomes a node inside that VLAN and can be used as a default gateway for devices in the VLAN when combined with routing functions
+**First, configure the VLAN on the switch** 
+Then to setup the SVI with the following:
+```
+Switch# conf t
+Switch(config)# interface vlan <vlan_number>
+Switch(config-int)# ip address <ip> <subnet_mask>
+Switch(config-int)# no shutdown
+```
+
 ## Best Practices
 1. Make VLANs before configuring them on ports
 2. 
