@@ -85,3 +85,6 @@ Switch(config-int)# switchport trunk pruning vlan <vlan_id_list>
 ```
 After entering the command above, any frames that attempt to cross the link with the listed VLAN ID's will be dropped.  
 **Note:** VLAN pruning is not supported in Packet Tracer.
+## Best Practices
+1. Make VLANs before configuring them on ports
+2. 
