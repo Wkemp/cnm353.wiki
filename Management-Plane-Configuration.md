@@ -4,24 +4,27 @@
 To configure a line, use the following command:
 ```
 Switch(config)# line <linetype> <line#> 
+```
+Prompt will change to show you are in (config-line)
+```
 Switch(config-line)#
 ```
-##### Console Lines
+
+#### Console Lines
 To configure the console line, the command is
 ```
 Switch(config)# line console 0 
 ```
 because there's only one physical serial line on a typical device.  
-##### Auxiliary Lines
+#### Auxiliary Lines
 To configure an auxiliary line, the command
 ```
 Switch(config)# line aux 0
 ```
-##### VTY Lines
+#### VTY Lines
 These are special because these lines are virtual and there are multiple lines that can be configured.  To configure VTY lines, use the following command format:
 ```
 Switch(config)# line vty <range_start> <range_end>
-Switch(config-line)#
 ```
 
 ### EXEC Timeout
