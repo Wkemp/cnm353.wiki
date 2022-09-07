@@ -162,6 +162,7 @@ Switch(config)# aaa new-model
 ### Important!
 **Once AAA is enabled on a device, it takes over all local logins immediately.**  If any of the lines (vty, cons, aux) were previously configured with ‘login’ or ‘login local’, then after enabling AAA, you will notice these commands are no longer there.  They are hidden while AAA is enabled because AAA takes over all the authentication for the device.  If AAA were disabled (with no aaa new-model), then these commands will re-appear.
 ## Authentication Methods and Method Lists with AAA
+### Create local user accounts
 AAA uses the same command to create local user accounts:
 ```
 Switch(config)# username <username> [privilege <privilege_level>] secret <password>
@@ -170,14 +171,17 @@ The main difference with AAA, is alternative authentication methods can be speci
 <dl>
  <dt>Authentication method lists</dt>
  <dd>Named lists that define what order of the device should attempt to use which authentication method.</dd>
-</dl>   
+</dl> 
+  
 ### Create an authentication method list for logging into a device
 ```
 Switch(config)# aaa authentication login <list_name> <method1> <method2>
 ```
 The list name can be anything you choose.  
 There is also a built-in list named default that is used by the system as a fallback when no other method list is defined.  
+
 The methods are tried in the order that they are specified.  If one method is not available, the next one is attempted, and so on.  
+
 #### Available method lists:
 <dl>
  <dt>enable</dt>
@@ -194,17 +198,26 @@ The methods are tried in the order that they are specified.  If one method is no
 
 ## AAA Remote Authentication Servers
 When specifying the group and Radius or Tacacs authentication methods, it’s necessary to configure the remote authentication servers as well.  With Radius and Tacacs, there are servers setup to handle the authentication requests which are configured to know what devices will be sending the authentication requests.  A password is configured on the Server for each device that will send authentication requests and this same password is configured on the device as well.
-In Packet Tracer, we can setup a basic Radius or Tacacs server using the Server endpoint object.  To set up the sever in Packet Tracer, follow these steps:
-•	Open the configuration menu of the Server and go to the Services tab
-•	Click AAA on the left menu
-•	Turn on the service using the radio button at the top
-•	Fill in the following details in the ‘Network Configuration’ section:
-o	Client Name: The name of the Cisco device that will connect
-o	Client IP: The IP of the Cisco device that will connect
-o	Secret: A password that is also configured on the device
-o	ServerType: Choose Radius or Tacacs, as needed
-o	Click Add to add this to the list of devices allowed to connect to this Server
-•	In the ‘User Setup’ section, create a username and password that will be used to authenticate on the Cisco device and press ‘Add’.  
+
+### Setup a basic Radius or Tacacs server using the Server endpoint object (Packet Tracer).
+Follow these steps:
+1. Open the configuration menu of the Server and go to the Services tab
+2. Click AAA on the left menu
+3. Turn on the service using the radio button at the top
+4. Fill in the following details in the ‘Network Configuration’ section:
+   <dl>
+    <dt>Client Name:</dt>
+    <dd>The name of the Cisco device that will connect</dd>
+    <dt>Client IP:</dt>
+    <dd>The IP of the Cisco device that will connect</dd>
+    <dt>Secret:</dt>
+    <dd>A password that is also configured on the device</dd>
+    <dt>ServerType:</dt>
+    <dd>Choose Radius or Tacacs, as needed</dd>
+   <dl>
+5. Click Add to add this to the list of devices allowed to connect to this Server
+6. In the ‘User Setup’ section, create a username and password that will be used to authenticate on the Cisco device and press ‘Add’.  
+
 Once the server has been set up, the device must be configured to communicate with the server using one of the following commands:
 	Switch(config)# radius-server host <server_IP> key <password>
 OR
