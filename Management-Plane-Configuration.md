@@ -218,22 +218,38 @@ Follow these steps:
 5. Click Add to add this to the list of devices allowed to connect to this Server
 6. In the ‘User Setup’ section, create a username and password that will be used to authenticate on the Cisco device and press ‘Add’.  
 
-Once the server has been set up, the device must be configured to communicate with the server using one of the following commands:
-	Switch(config)# radius-server host <server_IP> key <password>
+### Configure Devices to communicate with the RADIUS/TACACS server
+using one of the following commands:
+```
+Switch(config)# radius-server host <server_IP> key <password>
+```
 OR
-	Switch(config)# tacacs-server host <server_IP> key <password>
+```
+Switch(config)# tacacs-server host <server_IP> key <password>
+```
 Once this is configured, the only thing left is to apply the authentication method list.
-Part 4: Applying AAA Authentication Method Lists
-If no default method list has been defined, then no authentication is performed on the lines.  Once the default authentication method list has been defined, it is automatically applied to all the access lines for the device.  
-However, to override the default and use a custom-named list, enter the line sub-menu you wish to apply it to and use the following command:
-	Switch(config-line)# login authentication <method_list>
+
+### Applying AAA Authentication Method Lists
+- If no default method list has been defined, then no authentication is performed on the lines.  
+- Once the default authentication method list has been defined, it is automatically applied to all the access lines for the device.  
+#### Override the default and use a custom-named list
+Enter the line sub-menu you wish to apply it to and use the following command:
+```
+Switch(config-line)# login authentication <method_list>
+```
 Once this step is complete, the device should be using the authentication methods defined in the method list on the line that was configured.
-Part 5: AAA Troubleshooting
-The debug command provides some insight into what is happening with AAA on a device.  Use the following command to enable debugging for AA authentication:
-	Switch# debug aaa authentication
+
+### AAA Troubleshooting
+The debug command provides some insight into what is happening with AAA on a device.  
+##### Enable debugging for AAA authentication:
+```
+Switch# debug aaa authentication
+```
 This will display output whenever AAA attempts authentication showing which method list is being used along with some other output, as shown below:
+```
 Feb 20 08:45:49.383: AAA/BIND(0000000F): Bind i/f  
 Feb 20 08:45:49.383: AAA/AUTHEN/LOGIN (0000000F): Pick method list 'TELNET_LINES'
+```
 
 Section 4: Role-based access
 Remember that permissions limit the scope of commands a user has access to.  Roles (or views as they are called on Cisco devices) enable granular, per-command controls of user accounts.  There are many scenarios where a user may only need a subset of commands on the device and giving them access to all device commands or even a scope of commands would create a security risk.  Views give a greater degree of control because a user could be allowed access to commands from different scope levels, which would not be possible using permissions.
