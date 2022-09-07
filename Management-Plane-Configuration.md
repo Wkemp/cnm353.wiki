@@ -153,24 +153,46 @@ Switch(config-line)# login local
 **Remember** entering this command overrides any passwords that were specified for the line since the `login local` command replaces the `login` command. 
 The password will continue to exist in the configuration file, but just know that **if `login local` is configured on a line, the local account and its password must be used to login to that particular line.**
 
-Section 3: AAA Authentication
-AAA or Authentication, Authorization and Accounting, is an improved model of access control over having simple user accounts on Cisco Devices.  AAA goes beyond simple authentication by providing mechanisms to control what commands a user can employ as well as accountability in logging what commands a user has entered.  For this lab, we will focus only on the authentication function of AAA.
-Part 1: Enabling AAA
-In order to use AAA, it must first be enabled on a Cisco device.  To enable AAA, use the following command:
+# AAA Authentication
+An improved model of access control over having simple user accounts on Cisco Devices. Providing mechanisms to control what commands a user can employ as well as accountability in logging what commands a user has entered.
+## Enabling AAA
+```
 Switch(config)# aaa new-model
-One important note on this command.  Once AAA is enabled on a device, it takes over all local logins immediately.  If any of the lines (vty, cons, aux) were previously configured with ‘login’ or ‘login local’, then after enabling AAA, you will notice these commands are no longer there.  They are hidden while AAA is enabled because AAA takes over all the authentication for the device.  If AAA were disabled (with no aaa new-model), then these commands will re-appear.  However, before AAA will do any authentication, an authentication rule must be defined.
-Part 2: Authentication Methods and Method Lists with AAA
-AAA uses the same command to create local user accounts as has already been discussed:
-	Switch(config)# username <username> [privilege <privilege_level>] secret <password>
-The main difference with AAA, is alternative authentication methods can be specified, which can include using local user accounts, remote users accounts, and other options.  Authentication method lists are named lists that define what order of the device should attempt to use which authentication method.   To create an authentication method list for logging into a device, use the following command:
-	Switch(config)# aaa authentication login <list_name> <method1> <method2>
-The list name can be anything you choose.  There is also a built-in list named default that is used by the system as a fallback when no other method list is defined.  The methods are tried in the order that they are specified.  If one method is not available, the next one is attempted, and so on.  Below are some of the methods available:
-•	enable – Uses the enable password for the device as the login authentication
-•	group {radius|tacacs+} – Authenticates using a remote authentication server running the specified protocol.  This requires remote authentication servers to be defined as well.
-•	local – Uses local usernames to authenticate
-•	local-case – Uses local usernames to authenticate but enforces case sensitivity in the username
-•	none –Prompts for authentication but allows a user in regardless of what username/password they supply.
-Part 3: AAA Remote Authentication Servers
+```
+### Important!
+**Once AAA is enabled on a device, it takes over all local logins immediately.**  If any of the lines (vty, cons, aux) were previously configured with ‘login’ or ‘login local’, then after enabling AAA, you will notice these commands are no longer there.  They are hidden while AAA is enabled because AAA takes over all the authentication for the device.  If AAA were disabled (with no aaa new-model), then these commands will re-appear.
+## Authentication Methods and Method Lists with AAA
+AAA uses the same command to create local user accounts:
+```
+Switch(config)# username <username> [privilege <privilege_level>] secret <password>
+```
+The main difference with AAA, is alternative authentication methods can be specified, which can include using local user accounts, remote users accounts, and other options.
+<dl>
+ <dt>Authentication method lists</dt>
+ <dd>Named lists that define what order of the device should attempt to use which authentication method.</dd>
+</dl>   
+### Create an authentication method list for logging into a device
+```
+Switch(config)# aaa authentication login <list_name> <method1> <method2>
+```
+The list name can be anything you choose.  
+There is also a built-in list named default that is used by the system as a fallback when no other method list is defined.  
+The methods are tried in the order that they are specified.  If one method is not available, the next one is attempted, and so on.  
+#### Available method lists:
+<dl>
+ <dt>enable</dt>
+ <dd>Uses the enable password for the device as the login authentication</dd>
+ <dt>group {radius|tacacs+}</dt>
+ <dd>Authenticates using a remote authentication server running the specified protocol.  This requires remote authentication servers to be defined as well.</dd>
+ <dt>local</dt>
+ <dd>Uses local usernames to authenticate</dd>
+ <dt>local-case</dt>
+ <dd>Uses local usernames to authenticate but enforces case sensitivity in the username</dd>
+ <dt>none</dt>
+ <dd>Prompts for authentication but allows a user in regardless of what username/password they supply.</dd>
+</dl>
+
+## AAA Remote Authentication Servers
 When specifying the group and Radius or Tacacs authentication methods, it’s necessary to configure the remote authentication servers as well.  With Radius and Tacacs, there are servers setup to handle the authentication requests which are configured to know what devices will be sending the authentication requests.  A password is configured on the Server for each device that will send authentication requests and this same password is configured on the device as well.
 In Packet Tracer, we can setup a basic Radius or Tacacs server using the Server endpoint object.  To set up the sever in Packet Tracer, follow these steps:
 •	Open the configuration menu of the Server and go to the Services tab
