@@ -103,7 +103,7 @@ This will store the password as an MD5 hash and require the password to be enter
 By default, entering the command 'enable' requests Privileged EXEC mode at privilege level 15, meaning the user has access to all commands on the system.  
 If multiple privilege levels are in use on the system, then the command '
 ```
-Switch>enable <privilege_level>
+Switch> enable <privilege_level>
 ``` 
 will specify which level to request.
 
