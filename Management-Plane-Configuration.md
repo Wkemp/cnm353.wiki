@@ -92,3 +92,31 @@ The secret has is actually composed of 3 components, separated by a $ delimiter.
 * The salt randomizes the hash so that on each device the hash would likely be something totally different because the salt used to generate the hash is different.  
 * Whenever a password hash is generated with a salt, it's called a _salted hash_.  If no salt is used, it's called an _unsalted hash_.
 
+## Securing Privileged EXEC Mode
+When privileged EXEC mode has a password set, the user will be prompted for this password whenever they use the `enable` command.  
+**It is recommended best practice to use the 'secret' option rather than the 'password' option, due to reasons stated in the previous section.**  
+To set a password for privileged EXEC mode, use the following command:
+```
+Switch(config)# enable secret <password>
+```
+This will store the password as an MD5 hash and require the password to be entered when a user issues the `enable` command.
+By default, entering the command 'enable' requests Privileged EXEC mode at privilege level 15, meaning the user has access to all commands on the system.  
+If multiple privilege levels are in use on the system, then the command '
+```
+Switch>enable <privilege_level>
+``` 
+will specify which level to request.
+
+### Set a secret/password for privilege levels
+You must specify the level while setting the enable secret using the 'level' option as shown below:
+```
+Switch(config)# enable secret [level <privilege_level>] <password>
+```
+**If no privilege level is specified, the default level of 15 is used.**
+For instance, if the commands below were used:
+|command|Result|
+|:---:|:---|
+|`enable secret kittens15`| user types `enable` and enters password `kittens15` to gain highest privilege level  |
+|`enable secret level 10 kittens10`| user types `enable 10` and enters password 'kittens10' to gain privilege level 10 |
+|`enable secret level 5 kittens5`| `enable 5` and enters password `kittens5` to gain privilege level 5 |
+
