@@ -24,17 +24,19 @@ Switch(config)# line vty <range_start> <range_end>
 Switch(config-line)#
 ```
 
-## EXEC Timeout
+### EXEC Timeout
 The exec timeout will log a user out of that particular line after a set time has elapsed.  The default time-out is generally 10 minutes and 0 seconds, but **it's recommended to set that to something lower such as 5 minutes.**  This can be changed with the following command:
 ```
 Switch(config-line)# exec-timeout <minutes> <seconds>
 ```
 
-## Privilege Levels
-Privilege levels on Cisco devices define a range of levels to which certain commands can be permitted or restricted.  **Privilege levels 0, 1 and 15 are predefined levels, while 2 through 14 can be customized**.   
-* Privilege level 0 - lowest privilege level and includes the bare minimum commands (enable, disable, exit, help and logout) 
-* Privilege level 1 - User EXEC mode. The default privilege level when logging into a device.  Includes some basic show commands as well as the commands from level 0.  
-* Privilege level 15 - Highest privilege level and includes full access to all commands.  By default, Privileged EXEC mode uses privilege level 15.
+### Privilege Levels
+Privilege levels on Cisco devices define a range of levels to which certain commands can be permitted or restricted.  **Privilege levels 0, 1 and 15 are predefined levels, while 2 through 14 can be customized**.  
+ | Privilege level | Description  |
+|---|---|
+| 0 | Lowest privilege level and includes the bare minimum commands (enable, disable, exit, help and logout) |
+| 1 | User EXEC mode. The default privilege level when logging into a device.  Includes some basic show commands as well as the commands from level 0. |
+| 15 | Highest privilege level and includes full access to all commands.  By default, Privileged EXEC mode uses privilege level 15. |
 
 The lines are configured to use privilege level 1 by default, but this can be changed so that a user logging into a particular line receives a different privilege level on login.  To change this, use the following command:
 ```
