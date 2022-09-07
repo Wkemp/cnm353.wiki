@@ -251,22 +251,38 @@ Feb 20 08:45:49.383: AAA/BIND(0000000F): Bind i/f
 Feb 20 08:45:49.383: AAA/AUTHEN/LOGIN (0000000F): Pick method list 'TELNET_LINES'
 ```
 
-Section 4: Role-based access
-Remember that permissions limit the scope of commands a user has access to.  Roles (or views as they are called on Cisco devices) enable granular, per-command controls of user accounts.  There are many scenarios where a user may only need a subset of commands on the device and giving them access to all device commands or even a scope of commands would create a security risk.  Views give a greater degree of control because a user could be allowed access to commands from different scope levels, which would not be possible using permissions.
+## Role-based access
+**Permissions** limit the scope of commands a user has access to.  
+
+**Roles** _(or views as they are called on Cisco devices)_ enable granular, per-command controls of user accounts. 
+
+**Views** give a greater degree of control because a user could be allowed access to commands from different scope levels, which would not be possible using permissions.
+
 By default, there is only one view on the system, the root view.  This view allows for the use of every command on the device and is in effect automatically.  This is why the permission level 15, which gives access to the full scope of commands, allows access to all commands within those scopes.  
-Part 1: View Setup
-In order to configure views, the following conditions must be met:
-•	AAA must be enabled on the system using the aaa new-model command
-•	The enable secret password must be set
-Once these conditions are met, you must activate the root view with the following command:
+
+### View Setup
+To configure views, the following conditions must be met:
+1. AAA must be enabled on the system using the aaa new-model command
+2. The enable secret password must be set
+**Once these conditions are met, you must activate the root view** with the following command:
+```
 Switch# enable view
-You will be prompted for the enable secret password, after which the root view will be set for the current session. 
-More views can be created with the following command:
+```
+***You will be prompted for the enable secret password***, after which the root view will be set for the current session. 
+
+### Create additional Views
+```
 Switch(config)# parser view <view_name>
-Note, if you get the error 'No view Active! Switch to View Context' when trying to issue the parser view command, then you forgot to issue the enable view command first.
-The parser view command brings you into the view sub-menu for that particular view name.  Once in this sub-menu, you must set a password for the view, which will prompt users for this password when they try to switch to this view:
+```
+#### Notes
+- If you get the error ` ***No view Active! Switch to View Context*** ` when trying to issue the parser view command, then you forgot to issue the enable view command first.
+- The parser view command brings you into the view sub-menu for that particular view name.  
+  - Once in this sub-menu, you must set a password for the view, which will prompt users for this password when they try to switch to this view:
+```
 Switch(config-view)# secret <password>
-Part 2: Command Assignment
+```
+
+### Command Assignment
 From the view sub-menu, you can begin to configure commands that this view will have access to.  These commands are specified with the command keyword.  Entering the keyword command and pressing ? for the help menu will show you the major categories of commands, which on Packet Tracer are configure, exec, interface, line and router.  To begin selecting commands for the view, use the following format:
 Switch(config-view)# commands {configure|exec|interface|line|router} include [all] <keyword_of_command>
 The above command may be a little confusing, but basically what you do is choose the category of the command, specify 'include' and then specify part of, or the entire, command you want to allow for this view.  An example may help clarify this.  Suppose you want a user to be able to configure any of the lines on a device.  The command to allow this would be:
