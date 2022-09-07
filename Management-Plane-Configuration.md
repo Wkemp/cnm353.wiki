@@ -78,10 +78,11 @@ enable secret 5 $1$aEas$JWnT5M6924R4D8MwEthaq.
 
 ### Components of a secret
 The secret has is actually composed of 3 components, separated by a $ delimiter.  
-•	The first section ($1 in the example above) is the hashing algorithm.
-•	The second section ($aEas in the example above) is the cleartext salt, a 4 character randomized string used to further randomize the hash.
-•	The third section ($JWnT5M6924R4D8MwEthaq in the example above) is the salted password hash.
++ The first section (`$1` in the example above) is the hashing algorithm.
++ The second section (`$aEas` in the example above) is the cleartext salt, a 4 character randomized string used to further randomize the hash.
++ The third section (`$JWnT5M6924R4D8MwEthaq` in the example above) is the salted password hash.
 #### Notes:  
-The purpose of the salt is not to give the password flavor, it's to make sure the same password doesn't generate the same hash on multiple devices.  The salt randomizes the hash so that on each device the hash would likely be something totally different because the salt used to generate the hash is different.  
-Whenever a password hash is generated with a salt, it's called a salted hash.  If no salt is used, it's called an unsalted hash.
+* The purpose of the salt is not to give the password flavor, it's to make sure the same password doesn't generate the same hash on multiple devices.  
+* The salt randomizes the hash so that on each device the hash would likely be something totally different because the salt used to generate the hash is different.  
+* Whenever a password hash is generated with a salt, it's called a _salted hash_.  If no salt is used, it's called an _unsalted hash_.
 
