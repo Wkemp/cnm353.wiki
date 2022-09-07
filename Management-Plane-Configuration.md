@@ -120,3 +120,25 @@ For instance, if the commands below were used:
 |`enable secret level 10 kittens10`| user types `enable 10` and enters password 'kittens10' to gain privilege level 10 |
 |`enable secret level 5 kittens5`| `enable 5` and enters password `kittens5` to gain privilege level 5 |
 
+# User Accounts
+## Creating Local User Accounts
+While it's not necessary to have a username and password to access a network device via console, you will want to have a username and password if you plan to remotely access a device.  As with the privileged EXEC mode password, it's recommended to use the 'secret' option when storing passwords for user accounts.
+The following command will create a user account:
+```
+	Switch(config)# username <username> [privilege <privilege_level>] secret <password>
+```
+### Notes on this command  
+* The username is sometimes case sensitive (that topic is dealt with in a later section).  
+* The privilege level indicates what access the user has on login.  
+* The lowest privilege level is 0 and the highest privilege level is 15, which gives the user access to everything.  
+* The privilege option is optional and if it is omitted, the privilege level defaults to level 1.  
+* **When deciding what privilege level to use, the principle of least privilege should be used.**  
+* **Using a privilege level of 15 causes a user to go immediately to privileged EXEC mode on login, which completely bypasses the secondary security given by the Privileged EXEC password prompt.**  It's better to go with the default level of 1 for the user, then require a user to use the Privileged EXEC password to move to privilege level 15.
+## Password Minimum Length Policies
+It is possible to require a minimum length of passwords on a device.  This prevents users from setting short passwords that fail your organizations security standards.  To set a minimum password policy, use the following command:
+Switch(config)# security passwords min-length <min-len>
+The minimum length can be an integer from 0 to 16.  It's recommended for a password to be at least 8 characters in length, but this is up to the organization's standards.
+Part 3: Using Local Accounts on Lines
+Once user accounts are created, they can be used on any of the access lines of the device.  To use local accounts to login, enter the line sub-menu for that particular line and use the following command:
+Switch(config-line)# login local
+Note that entering this command overrides any passwords that were specified for the line since the 'login local' command replaces the 'login' command..  The password will continue to exist in the configuration file, but just know that if login local is configured on a line, the local account and its password must be used to login to that particular line.
