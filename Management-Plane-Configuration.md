@@ -57,11 +57,31 @@ Notes:
 
 ## Password Encryption Service
 **The password encryption service has been replaced by 'secrets', which are stored as MD5 hashes and are not reversible to gain the password.**
+***
 Typically, device passwords are stored in plaintext inside the configuration files, so Cisco supplies a method of 'encrypting' these passwords called Password Encryption Service.  **This encryption algorithm has already been cracked, so anyone who gains access to these encrypted passwords can easily reverse them.**  Nevertheless, encrypting passwords is good practice because it prevents someone from eyeing a config file, such as while watching over an admin's shoulder.  Even weak security is still security.  To enable the password encryption service, use the following command:
 ```
 Switch(config)# service password-encryption
 ```
 Once this command is entered, all existing plain-text passwords in the config file will be encrypted and all future passwords that would have been stored plain-text will be encrypted as well.  In the configuration file, all encrypted passwords will show a number 7 before the encrypted password, which indicates these are using the weak Cisco encryption, as shown below:
+
 ```
-	enable password 7 082A455A1D1C0B04425C
+enable password 7 082A455A1D1C0B04425C
 ```
+
+## Passwords vs Secrets
+Cisco sometimes supplies the 'secret' option in place of the 'password' (but not always, as with line passwords, for example).  
+The secret option will store the password as an MD5 hash, which cannot be reversed back to the password.  This is much preferred rather than using passwords, when it is available as an option.
+Any password encrypted as a secret will have a number 5 before the password hash, as shown below:
+```sh
+enable secret 5 $1$aEas$JWnT5M6924R4D8MwEthaq.
+```
+
+### Components of a secret
+The secret has is actually composed of 3 components, separated by a $ delimiter.  
+•	The first section ($1 in the example above) is the hashing algorithm.
+•	The second section ($aEas in the example above) is the cleartext salt, a 4 character randomized string used to further randomize the hash.
+•	The third section ($JWnT5M6924R4D8MwEthaq in the example above) is the salted password hash.
+#### Notes:  
+The purpose of the salt is not to give the password flavor, it's to make sure the same password doesn't generate the same hash on multiple devices.  The salt randomizes the hash so that on each device the hash would likely be something totally different because the salt used to generate the hash is different.  
+Whenever a password hash is generated with a salt, it's called a salted hash.  If no salt is used, it's called an unsalted hash.
+
