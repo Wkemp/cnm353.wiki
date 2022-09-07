@@ -43,3 +43,15 @@ The lines are configured to use privilege level 1 by default, but this can be ch
 Switch(config-line)# privilege level <0-15>
 ```
 For instance, setting this to 15 on the console line would remove the need to enter the 'enable' command, because the user would already be at privilege level 15.  It is best practice to leave this off, which will default to privilege level 1 and require users to enter the enable password as a secondary security measure.
+
+### Line Passwords
+A password can also be applied to a line, which will require any user to supply the password before accessing the line that the password is set on.  Therefore, each line type can have its own password.
+```  
+Switch(config-line)# login
+Switch(config-line)# password <password>
+```
+Notes: 
+***
++ **These line passwords are displayed in clear text in the configuration by default unless the password encryption service is used.**
++ Even when using another authentication method besides line passwords, it's still a good idea to go ahead and configure a secure one, just in case a configuration error causes the device to fall back to this authentication method.
+
