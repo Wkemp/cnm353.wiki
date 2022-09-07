@@ -55,15 +55,18 @@ Notes:
 + **These line passwords are displayed in clear text in the configuration by default unless the password encryption service is used.**
 + Even when using another authentication method besides line passwords, it's still a good idea to go ahead and configure a secure one, just in case a configuration error causes the device to fall back to this authentication method.
 
-## Password Encryption Service
+## Password Encryption Service (NOT SECURE)
 **The password encryption service has been replaced by 'secrets', which are stored as MD5 hashes and are not reversible to gain the password.**
+**This encryption algorithm has already been cracked, so anyone who gains access to these encrypted passwords can easily reverse them.** 
 ***
-Typically, device passwords are stored in plaintext inside the configuration files, so Cisco supplies a method of 'encrypting' these passwords called Password Encryption Service.  **This encryption algorithm has already been cracked, so anyone who gains access to these encrypted passwords can easily reverse them.**  Nevertheless, encrypting passwords is good practice because it prevents someone from eyeing a config file, such as while watching over an admin's shoulder.  Even weak security is still security.  To enable the password encryption service, use the following command:
+Passwords are stored in plaintext inside the configuration files on Cisco devices so a method of 'encrypting' these passwords called Password Encryption Service has been made available.  
+Encrypting passwords is still a good idea as it prevents someone from eyeing a config file and gaining credentials they may not otherwise have.
+To enable the password encryption service, use the following command:
 ```
 Switch(config)# service password-encryption
 ```
-Once this command is entered, all existing plain-text passwords in the config file will be encrypted and all future passwords that would have been stored plain-text will be encrypted as well.  In the configuration file, all encrypted passwords will show a number 7 before the encrypted password, which indicates these are using the weak Cisco encryption, as shown below:
-
+All existing plain-text passwords in the config file will be encrypted and all future passwords that would have been stored plain-text will be encrypted.  
+In the configuration file, all encrypted passwords will show a number **7** before the encrypted password to indicate they are using the weak Cisco encryption, as shown below:
 ```
 enable password 7 082A455A1D1C0B04425C
 ```
