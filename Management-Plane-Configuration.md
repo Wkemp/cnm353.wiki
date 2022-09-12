@@ -283,49 +283,118 @@ Switch(config-view)# secret <password>
 ```
 
 ### Command Assignment
-From the view sub-menu, you can begin to configure commands that this view will have access to.  These commands are specified with the command keyword.  Entering the keyword command and pressing ? for the help menu will show you the major categories of commands, which on Packet Tracer are configure, exec, interface, line and router.  To begin selecting commands for the view, use the following format:
+From the view sub-menu, you can begin to configure commands that this view will have access to.  
+These `commands` are specified with the command keyword.  
+To begin selecting commands for the view, use the following format:
+```sh 
 Switch(config-view)# commands {configure|exec|interface|line|router} include [all] <keyword_of_command>
-The above command may be a little confusing, but basically what you do is choose the category of the command, specify 'include' and then specify part of, or the entire, command you want to allow for this view.  An example may help clarify this.  Suppose you want a user to be able to configure any of the lines on a device.  The command to allow this would be:
-Switch(config-view)# commands configure include all line
-Notice that 'configure' was selected, because this is a command that would be run from Global Configuration mode and not a sub-prompt of it.  The 'all' keyword specifies that a user may enter any command that begins with 'line', so a user could use the commands 'line vty 0 4', 'line cons 0', etc.  Notice that 'configure' was selected as the category of the command, since the line commands live in Global Config mode.  As long as the command they use begins with the allowed keyword 'line' at the beginning of the command, they will be able to run the command.
-However, suppose you only want the user to be able to configure the VTY lines, but not any other lines.  Then the command below could be used instead:
-Switch(config-view)# commands configure include all line vty
-Like the previous command, we select the 'configure' category since that's where this command is used, then we use the 'all' keyword along with 'line vty' to specify that all commands beginning with 'line vty' may be used.
+```
+Choose the category of the command, specify 'include' and then specify part of, or the entire, command you want to allow for this view.  
+
+#### Example
+Suppose you want a user to be able to configure any of the lines on a device.  The command to allow this would be:
+   ```sh
+   Switch(config-view)# commands configure include all line
+   ```
+   + ***`configure` was selected, because this is a command that would be run from Global Configuration mode and not a sub-prompt of it.***
+
+   + `include` sets the command to allow access to the following command keywords in this view.
+
+   + `all` specifies that a user may enter any command that begins with `line` commands 'line vty 0 4', 'line cons 0', etc.
+#### Example 2
+Suppose you only want the user to be able to configure the VTY lines, but not any other lines.  Then the command below could be used instead:
+   ```sh
+   Switch(config-view)# commands configure include all line vty
+   ```
+   +  Use the `all` keyword along with `line vty` to specify that all commands beginning with `line vty` may be used.
+
 The other categories such as line, interface and router relate to the commands used within those sub-menus.  So, commands such as 'switchport mode access' would fall under the 'interface' category, for example.  
-Remember that the user will ONLY be able to run the commands allowed within the view (except commands like exit, end and do, which are always allowed).  Therefore, you must be sure to allow the command string that leads the user to their necessary commands.  This would likely include the 'configure terminal' (from the EXEC category) command, for instance.  So, for our example above to be complete, we would need to allow all these commands for the user to successfully configure a line interface:
+#### Allow Lead in Commands
++ ***Remember that the user will ONLY be able to run the commands allowed within the view (except commands like exit, end and do, which are always allowed).***  
+
++ ***You must be sure to allow the command string that leads the user to their necessary commands.  This would likely include the 'configure terminal' (from the EXEC category) command, for instance.***
+
+For the examples above to be complete, we would need to allow all these commands for the user to successfully configure a line interface:
+```sh
 Switch(config-view)# commands exec include configure terminal
 Switch(config-view)# commands configure include all line vty
+```
 After issuing the commands above, this is what will show up in the running configuration for the view:
+```sh
+Switch(config-view)# do show run
+....
 commands configure include line
 commands configure include all line vty
 commands exec include configure
 commands exec include configure terminal
+...
+```
+
 Notice how a few extra lines were included, namely the first and third lines, which are highlighted above.  Those lines are automatically added because they are required partial commands for the full command that was actually requested.  For instance, you can't type the command 'line vty' without having access to the partial command 'line' first.  So, the device automatically gives you access to 'line' since you asked for 'line vty'. 
-Part 3: Test Views
+
+### Test Views
 Views can be tested out by manually switching to them.  Once a view is configured, it can be switched to with the following command:
+```sh
 Switch# enable view <view_name>
-You will be prompted for the password associated with that view and then switched to that view context.  From there, you can use ? to show the commands available and verify that you have limited the commands as expected.
-Part 4: Assigning Views to Users
-Unfortunately, this option for views is not available in Packet Tracer.  However, on a regular Cisco device, views can be assigned to users such that once a user logs in, they automatically enter that particular view along with its command restrictions.
+```
+_You will be prompted for the password associated with that view and then switched to that view context._  
+
+From there, you can use ? to show the commands available and verify that you have limited the commands as expected.
+
+### Assigning Views to Users
+***Unfortunately, this option for views is not available in Packet Tracer.***  However, on a regular Cisco device, views can be assigned to users such that once a user logs in, they automatically enter that particular view along with its command restrictions.
+
 To assign a view to a user, use the following command:
+```sh
 Switch(config)# username <username> privilege <level> view <view_name> secret <password>
-This is the same command used to create a user, but it also includes the view keyword that points to a particular view name already created.
-Section 5: Secure Remote Access
-The VTY line can be configured to support either Telnet or SSH (Secure Shell) connection types.  Telnet is the older of the two technologies and sends all data plaintext.  Due to this, Telnet should NEVER be used on a device as a remote access protocol across a network.  Even if no other remote connection protocol is available, the dangers of using Telnet outweigh the benefits of being able to connect remotely.  SSH should always be the protocol of choice for remote connections to Cisco devices because it uses RSA encryption to create a secure, encrypted channel to the device.  
-Part 1: Configuring SSH
+```
+
+**This is the same command used to create a user, but it also includes the view keyword that points to a particular view name already created.**
+
+### Secure Remote Access
+The VTY line can be configured to support either Telnet or SSH (Secure Shell) connection types.  
+<dl>
+<dt>Telnet</dt>
+<dd> The older of the two technologies and sends all data plaintext.  Due to this, ***Telnet should NEVER be used on a device as a remote access protocol across a network.***  Even if no other remote connection protocol is available, the dangers of using Telnet outweigh the benefits of being able to connect remotely.</dd>
+
+<dt>SSH</dt>
+<dd>The protocol of choice for remote connections to Cisco devices because it uses RSA encryption to create a secure, encrypted channel to the device.</dd>  
+</dl>
+
+#### Configuring SSH
 Configuring SSH requires different pieces due to the nature of asymmetric encryption.  These pieces are:
-1.	Hostname for the device
-2.	Domain name for the device
-3.	RSA Public/Private keypair
-Hostnames and domain names have already been discussed, so this section will begin at step 3.  To a public and private keypair is generated using RSA asymmetric encryption algorithms.  These keys are created to be a certain size, measured in bits.  The larger the size of the key, the more complex and secure the keys are.
-It's generally a good idea to delete any pre-existing keys if you are generating a new key.  This ensures the old keys will not longer function.  This is done with the following command:
-Switch(config)# crypto key zeroize rsa
-To create a new RSA keypair, the following command is used:
-Switch(config)# crypto key generate rsa general-keys modulus <bitsize>
-The bitsize can range from 360 to 4096 (as of this writing) and also as of this writing, the security recommendation is to use 2048 as the bit size for keys.  After entering the command above, the device may take a few seconds or minutes, depending on the speed of the device, and should confirm the creation of the keypair.  A log generally will also pop up showing that SSH has been enabled as well.
-SSH on older devices uses version 1.99 by default, which uses vulnerable SSL algorithms, so security standards require version 2.0.  In order to change the SSH version to 2, use the command below:
-Switch(config)# ip ssh version 2
-Next, the timeout for authentication and the number of authentication retries before the user is disconnected can be configured.  By default, the authentication timeout is 120 seconds and the number of authentication retries is 3.  To change these defaults, use the commands below:
+1. Hostname for the device
+   Set hostname:
+   ```sh
+   Switch(config)# hostname <hostname>
+   ```
+2. Domain name for the device
+   Set domain name:
+   ```sh
+   Switch(config)# domain-name <domain name>
+   ```
+3. RSA Public/Private keypair
+   It's generally a good idea to delete any pre-existing keys if you are generating a new key.  This ensures the old keys will not longer function.  This is done with the following command:
+   ```sh 
+   Switch(config)# crypto key zeroize rsa
+   ```
+      #### Create Keypair
+    + To create a new RSA keypair, the following command is used:
+      ```sh
+      Switch(config)# crypto key generate rsa general-keys modulus <bitsize>
+      ```
+      The bitsize can range from 360 to 4096 (as of this writing) and also as of this writing, the `security recommendation is to use 2048 as the bit size for keys`.  
+      
+      *After entering the command above, the device may take a few seconds or minutes, depending on the speed of the device, and should confirm the creation of the keypair.*  
+      
+      A log generally will also pop up showing that SSH has been enabled as well.
+
+    SSH on older devices uses version 1.99 by default, which uses vulnerable SSL algorithms, so security standards require version 2.0.  In order to change the SSH version to 2, use the command below:
+      ```sh
+      Switch(config)# ip ssh version 2
+      ```
+
+      Next, the timeout for authentication and the number of authentication retries before the user is disconnected can be configured.  By default, the authentication timeout is 120 seconds and the number of authentication retries is 3.  To change these defaults, use the commands below:
 Switch(config)# ip ssh time-out <seconds>
 Switch(config)# ip ssh authentication-retries <number_of_tries>
 With this step, SSH is now enabled on the device, but is not necessarily in use.  You can verify that SSH is enabled on the device with the following command:
