@@ -102,7 +102,7 @@ Switch# show ip route
 ```
 
 ## Switched Virtual Interfaces (SVI)
-<img align="left" alt="svi_diagram" src="https://user-images.githubusercontent.com/20567256/191052676-5b3005a1-de62-4725-bbd1-2581db12ce43.png" />
+<img align="left" alt="svi_diagram" src="https://user-images.githubusercontent.com/20567256/191052676-5b3005a1-de62-4725-bbd1-2581db12ce43.png" height="120px" />
 An SVI, also called a VLAN interface, is a virtual interface that exists within a VLAN.  If you think of the switch as a router instead, you can think of an SVI as adding a new virtual port to your router that is plugged into the corresponding VLAN network.  Whatever IP address you assign to the SVI becomes a node inside that VLAN and can be used as a default gateway for devices in the VLAN when combined with routing functions
 
 ### Setup Switched Virtual Interface (SVI)
@@ -115,7 +115,7 @@ Switch(config-int)# ip address <ip> <subnet_mask>
 Switch(config-int)# no shutdown
 ```
 ## Routed Ports on Switches
-<img align="left" alt="router_on_stick" src="https://user-images.githubusercontent.com/20567256/191053244-4978ae0c-c948-46a4-afd7-1220381bccbc.png" />
+<img align="left" alt="router_on_stick" height="250px" src="https://user-images.githubusercontent.com/20567256/191053244-4978ae0c-c948-46a4-afd7-1220381bccbc.png" />
 Some multi-layer switches will also allow the physical switch ports to be converted to a routed port.  By default, switchports are in access mode, which is switching mode.  However, a multi-layer switch can turn regular switchports into routed ports, just like a router.  
 
 To change a switchport to a routed port, use the following commands:
@@ -125,6 +125,9 @@ Switch(config)# interface <interface_name>
 Switch(config-int)# no switchport
 Switch(config-int)# ip address <ip> <subnet_mask>
 ```
+
+<br/>
+<br/>
 
 # Best Practices
 1. Make VLANs before configuring them on ports
