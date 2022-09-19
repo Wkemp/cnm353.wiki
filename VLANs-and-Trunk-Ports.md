@@ -115,7 +115,10 @@ Switch(config-int)# ip address <ip> <subnet_mask>
 Switch(config-int)# no shutdown
 ```
 ## Routed Ports on Switches
-Some multi-layer switches will also allow the physical switch ports to be converted to a routed port.  By default, switchports are in access mode, which is switching mode.  However, a multi-layer switch can turn regular switchports into routed ports, just like a router.  To change a switchport to a routed port, use the following commands:
+<img align="left" alt="router_on_stick" src="https://user-images.githubusercontent.com/20567256/191053244-4978ae0c-c948-46a4-afd7-1220381bccbc.png" />
+Some multi-layer switches will also allow the physical switch ports to be converted to a routed port.  By default, switchports are in access mode, which is switching mode.  However, a multi-layer switch can turn regular switchports into routed ports, just like a router.  
+
+To change a switchport to a routed port, use the following commands:
 ```
 Switch# conf t
 Switch(config)# interface <interface_name>
