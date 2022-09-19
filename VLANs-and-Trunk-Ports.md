@@ -102,6 +102,7 @@ Switch# show ip route
 ```
 
 ## Switched Virtual Interfaces (SVI)
+<img align="left" alt="svi_diagram" src="https://user-images.githubusercontent.com/20567256/191052676-5b3005a1-de62-4725-bbd1-2581db12ce43.png" />
 An SVI, also called a VLAN interface, is a virtual interface that exists within a VLAN.  If you think of the switch as a router instead, you can think of an SVI as adding a new virtual port to your router that is plugged into the corresponding VLAN network.  Whatever IP address you assign to the SVI becomes a node inside that VLAN and can be used as a default gateway for devices in the VLAN when combined with routing functions
 
 ### Setup Switched Virtual Interface (SVI)
