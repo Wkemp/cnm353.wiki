@@ -58,9 +58,8 @@ With that command, the client will begin sending logs to the server as it genera
 To verify that the syslog server has been setup properly, use the following command:
 ```sh
 Switch# show logging
-```sh
-This will display output as shown below:
 ```
+This will display output as shown below:
 ```
     Trap logging: level warnings, 54 message lines logged
         Logging to 192.168.1.13  (udp port 514, audit disabled,
