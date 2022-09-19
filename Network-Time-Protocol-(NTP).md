@@ -85,7 +85,7 @@ To configure the client to use authentication with NTP
 ### Check Peer relationship
 The following command used on the client will check the peer relationship with the server:
 ```sh
-Switch(config)# ntp authenticate
+Switch# show ntp associations
 ```
 This output should list the IP address of the NTP server and should have an asterisk in front of it to denote it is successfully peered.  
 
