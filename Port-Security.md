@@ -146,4 +146,4 @@ Max Addresses limit in System (excluding one mac per port) : 1024
 ```
 
 # Trunk Port Security
-If looking for info about trunk port security visit the[Trunk Port Security](https://github.com/Wkemp/cnm353/wiki/VLANs-and-Trunk-Ports#trunk-port-security) section of [VLANS and Trunk Ports wiki page](https://github.com/Wkemp/cnm353/wiki/VLANs-and-Trunk-Ports) 
+If looking for info about trunk port security visit the [Trunk Port Security](https://github.com/Wkemp/cnm353/wiki/VLANs-and-Trunk-Ports#trunk-port-security) section of [VLANS and Trunk Ports wiki page](https://github.com/Wkemp/cnm353/wiki/VLANs-and-Trunk-Ports) 
