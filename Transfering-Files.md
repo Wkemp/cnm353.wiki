@@ -27,7 +27,7 @@ You can verify the files were received by:
 2. Navigate to the Services tab
 3. Look for the TFTP service on the left.  It will show a list of the files on the Server.
 
-## Configuring Secure Copy (SCP)
+# Secure Copy (SCP)
 Secure Copy, or SCP, is a protocol that utilizes SSL (via SSH configuration) to securely transfer files from one to device to another.  You can use SCP to quickly and easily send files from one device to another device, such as an IOS image.
 
 In order to use SCP between Cisco devices, **one of the devices must be configured as an SCP 'server'** to be involved in the exchange.  
