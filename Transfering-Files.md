@@ -1,9 +1,9 @@
-# Transferring Files
-## Trivial File Transfer Protocol (TFTP)
+# Trivial File Transfer Protocol (TFTP)
 TFTP provides a simple (and insecurely unencrypted) method of transferring files from one device to another.
 
 In order to transfer files via TFTP, **you must have a TFTP client on the end sending the files and a TFTP server on the end receiving the files.**  
 
+## ENABLE TFTP
 Cisco devices already have a TFTP client installed by default, so copying a file via tftp is as simple as the command:
   ```sh
   Switch# copy <source> tftp:
@@ -14,14 +14,14 @@ After entering the command, you will be prompted for more details, such as:
 * The destination filename.  
 Once these items are filled in, the file will transfer.
 
-### Packet Tracer TFTP
+## Packet Tracer TFTP
 In Packet Tracer, a TFTP server can be setup using the Server Endpoint object.  
 1. Connect a Server Endpoint to the network
 2. Give it an IP address that your device can talk to
 
 You should then be able to transmit files to it via TFTP.
 
-#### Confirm File transfer
+### Confirm File transfer
 You can verify the files were received by: 
 1. Going into the Server object's properties
 2. Navigate to the Services tab
