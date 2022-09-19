@@ -17,18 +17,19 @@ In Packet Tracer, there is a simulated Syslog server found in the Server endpoin
 * In this same configuration window, Syslog messages are displayed.  They do not automatically refresh, you will need to close the window and reopen it to see new messages displayed.
 
 # Configure Syslog Clients
+## Enabling Syslog
 To configure a Cisco device to send Syslogs, use the following commands:
 ```sh
 Switch(config)# service timestamps log datetime msec
 ```
 This command tells causes the logs to have timestamps with date and time down to the millisecond.  
 
-# About Logs
+### About Logs
 Each logs is associated with a severity level.  You can specify the maximum level to send to Syslog, which means only logs of that severity level and lower (more severe) are sent to the Syslog server.  This is good for avoiding petty alarms and making logs more meaningful.  For instance, specifying severity level 3 would cause syslog to receive all logs of severity levels 3, 2, and 1.  
 
-***The lower the level, the more severe the log.***  
-
-## Severity Levels
+***The lower the level, the more severe the log.***
+  
+#### Severity Levels
 | Severity Level| Keyword | Meaning |
 | :--: | :--: | :-- |
 | 0 | emergencies | System is unusable |
@@ -40,11 +41,13 @@ Each logs is associated with a severity level.  You can specify the maximum leve
 | 6 | informational | Informational messages |
 | 7 | debugging | Debugging messages |
 
-### Configure Severity Levels
+
+## Configure Severity Levels
 To configure the severity level, use the following command, specifying the keyword of the level number:
 ```sh
 Switch(config)# logging trap <keyword>
 ```
+## Send Logs to Syslog Server
 Point the client to the Syslogs server, use the following command:
 ```sh
 Switch(config)# logging host <Server_IP>
