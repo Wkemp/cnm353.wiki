@@ -37,8 +37,9 @@ Switch(config-int)# switchport mode trunk
 ```
 ## Set Native VLAN on trunk
 Trunk ports pass frames with their VLAN tags, but what happens with it encounters a frame without a VLAN tag?  
-<img align="center" alt="native_vlan_diagram" src="https://user-images.githubusercontent.com/20567256/191049779-2112ed4a-e709-4f4f-b598-44a3ee06c32a.png"/>
-
+<p align="center">
+<img alt="native_vlan_diagram" src="https://user-images.githubusercontent.com/20567256/191049779-2112ed4a-e709-4f4f-b598-44a3ee06c32a.png"/>
+</p>
 This is where the Native VLAN comes into play.  The Native VLAN specifies what VLAN tag an untagged frame should receive.  This is necessary for the frame without a tag to pass across a trunk port.  
 
 By default, the native VLAN is set to VLAN ID 1 for trunk ports, **but it can and should be changed using the command below.**
