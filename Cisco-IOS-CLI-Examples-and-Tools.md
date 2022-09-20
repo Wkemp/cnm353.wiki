@@ -1,6 +1,4 @@
-# Cisco Cheetsheet
-
-**Cisco CLI Reference, Howtos, and Tools**
+**Cisco CLI Command References and examples, Howtos, and Tools**
 
 _Warning, use at your own risk._
 
