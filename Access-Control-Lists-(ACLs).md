@@ -27,9 +27,16 @@ Remember that there is an explicit ***deny-all*** at the bottom of every ACL tha
 
 ## Standard ACLs
 Standard ACL’s are only able to match based on source IP address.  These ACL’s are perfect for applications such as applying to the VTY line or other input to the device.
-The valid number ranges for Standard ACL’s are 1 to 99, and the expanded ranges also include 1300 to 1999.
-Creating a standard ACL is very straightforward.  To make one, use the following format:
-Router(config)# access-list acl-number {permit|deny}{host host-ip|source-network-id wildcard-mask|any}
+
+### Valid ACL Ranges
+***The valid number ranges for Standard ACL’s are 1 to 99, and the expanded ranges also include 1300 to 1999.***
+
+### Creating a Standard ACL
+Create a standard ACL using the following formated command:
+```cisco
+    Router(config)# access-list acl-number {permit|deny}{host host-ip|source-network-id wildcard-mask|any}
+```
+
 The ACE above creates one line for an ACL.  The list-number must fall in the valid ranges for standard ACL’s, then you must select if the match should be permitted or denied from the list, then you have option of specifying the source IP, you have the option of using the 'host' keyword to specify a single IP, to specifying a network ID and wildcard mask (the inverse of a subnet mask), or you can specify 'any' to match on any IP.
 To continue building this list, more of these ACE's would be created with different match criteria but the same list number, so that all the statements are associated with the same list.  As stated before, each time an ACE is added, it is added to the bottom of the ACL
 As an example, consider the requirement of allowing all traffic from the source network 10.0.0.0/24.  The standard ACE for this would be:
