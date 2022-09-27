@@ -166,13 +166,16 @@ Normally to delete an ACE using the `access-list` command, you would need to ret
 
 ### Applying ACL’s to an Interface
 Once an ACL is configured, it should be applied to an interface.  ACL’s can be applied either _inbound_ or _outbound_, depending on how the traffic should be filtered.  
+<img src="https://user-images.githubusercontent.com/20567256/192589510-cb277e8f-ff7f-4503-be5e-acb2e088efc7.png" align="left" height="125px"/>
 
 * ACL’s applied `in` will only apply to traffic that is **received** from the network attached to that particular port.  
 
 * ACL’s applied `out` will only apply to traffic that is **sent out** to the network connected to the port.  
 
 * ACL's applied to `both`, then it will apply to traffic in **both directions**.
- 
+
+
+
 To apply an ACL to an interface, use the following command:
 ```sh
 Router(config-int)# ip access-group list-number {in|out|both}
