@@ -395,22 +395,34 @@ Configuring SSH requires different pieces due to the nature of asymmetric encryp
       ```
 
       Next, the timeout for authentication and the number of authentication retries before the user is disconnected can be configured.  By default, the authentication timeout is 120 seconds and the number of authentication retries is 3.  To change these defaults, use the commands below:
+```sh
 Switch(config)# ip ssh time-out <seconds>
 Switch(config)# ip ssh authentication-retries <number_of_tries>
+```
+
 With this step, SSH is now enabled on the device, but is not necessarily in use.  You can verify that SSH is enabled on the device with the following command:
+```sh
 Switch# show ip ssh 
+```
 In order to use SSH for remote access, it must also be set on the VTY lines, as shown in the next section.
-Part 2: Telnet vs SSH
+### Telnet vs SSH
+
 Generally, Telnet is the default protocol used for the VTY lines.  To change this to SSH, enter the following command at the VTY sub-menu:
+```sh
 Switch(config-line)# transport input ssh
+```sh
 Once the input protocol has been set, the other option is disabled.  So, if the VTY line is set to use SSH, then Telnet will no longer work.  If there was some reason to switch back to telnet, simply specify telnet instead of SSH as shown below:
+```sh
 Switch(config-line)# transport input telnet
-Part 3: SSH Authentication
+```
+### SSH Authentication
 By default, the VTY line is setup to use the password specified on the VTY line (although some Cisco devices block this behavior), but some will allow a user to remotely login like this.  If no password is specified on the VTY line, then a user could login without supplying a username or password.  However, once the user logs in, their privilege level will be 1 due to the default privilege levels for lines, so they can only do a few basic commands, but it's more access than you would want a stranger to have.
 The secure method is to use local user accounts for authentication.  Once a user account has been created as specified in the previous sections, be sure to specify local authentication on the VTY line to require a username and password to login.
-Part 4: Connecting via SSH
+
+### Connecting via SSH
 In the real world, SSH and Telnet connections can be made using any SSH/Telnet client.  The most popular client is PuTTY (shown to the left).  One would select the appropriate connection type, then enter the hostname or IP of the device to connect to.
 Packet Tracer provides a rudimentary remote connection client for the PC endpoints (and servers) shown below.  To access this client, follow these steps:
+
 Step 1. Click the endpoint to open the configuration screen for it.
 Step 2. Under the 'Desktop' tab, find and select 'Telnet / SSH Client'.
 Step 3. Verify that the 'SSH' is selected in the 'Connection Type' dropdown.
